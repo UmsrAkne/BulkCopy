@@ -12,7 +12,50 @@
     d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}"
     prism:ViewModelLocator.AutoWireViewModel="True"
     mc:Ignorable="d">
-    <Grid>
-        <ContentControl prism:RegionManager.RegionName="ContentRegion" />
+
+    <Grid Margin="5">
+        <Grid.Resources>
+            <Style TargetType="TextBlock">
+                <Setter Property="Margin" Value="3" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+
+            <Style TargetType="TextBox">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Padding" Value="2" />
+            </Style>
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <DockPanel>
+                <TextBlock Text="Base Directory:" />
+                <TextBox DockPanel.Dock="Right" Text="" />
+            </DockPanel>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,12">
+            <TextBlock DockPanel.Dock="Top" Text="Target file list:" />
+            <TextBox DockPanel.Dock="Right" Text="" />
+        </DockPanel>
+
+        <DockPanel Grid.Row="2">
+            <TextBlock Text="Dest Directory:" />
+            <TextBox DockPanel.Dock="Right" Text="" />
+        </DockPanel>
+
+        <Button
+            Grid.Row="3"
+            Width="200"
+            Margin="0,12,0,0"
+            HorizontalAlignment="Center"
+            Content="Copy" />
     </Grid>
 </Window>
