@@ -38,7 +38,7 @@
         <StackPanel Grid.Row="0">
             <DockPanel>
                 <TextBlock Text="Base Directory:" />
-                <TextBox DockPanel.Dock="Right" Text="{Binding BaseDirectoryPath}" />
+                <TextBox DockPanel.Dock="Right" Text="{Binding BaseDirectoryPath, UpdateSourceTrigger=PropertyChanged}" />
             </DockPanel>
         </StackPanel>
 
@@ -47,13 +47,13 @@
             <TextBox
                 AcceptsReturn="True"
                 DockPanel.Dock="Right"
-                Text="{Binding SourceFileListText}"
+                Text="{Binding SourceFileListText, UpdateSourceTrigger=PropertyChanged}"
                 VerticalScrollBarVisibility="Visible" />
         </DockPanel>
 
         <DockPanel Grid.Row="2">
             <TextBlock Text="Dest Directory:" />
-            <TextBox DockPanel.Dock="Right" Text="{Binding DestDirectoryPath}" />
+            <TextBox DockPanel.Dock="Right" Text="{Binding DestDirectoryPath, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 
         <Button
