@@ -11,6 +11,7 @@ public class MainWindowViewModel : BindableBase
     private string baseDirectoryPath;
     private string destDirectoryPath;
     private string sourceFileListText;
+    private string executionLog;
 
     public string Title => appVersionInfo.Title;
 
@@ -23,6 +24,8 @@ public class MainWindowViewModel : BindableBase
         get => sourceFileListText;
         set => SetProperty(ref sourceFileListText, value);
     }
+
+    public string ExecutionLog { get => executionLog; set => SetProperty(ref executionLog, value); }
 
     public AsyncRelayCommand CopyFilesCommand => new AsyncRelayCommand(() => Task.CompletedTask);
 }
