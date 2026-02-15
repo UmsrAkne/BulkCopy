@@ -7,8 +7,8 @@
     xmlns:prism="http://prismlibrary.com/"
     xmlns:viewModels="clr-namespace:BulkCopy.ViewModels"
     Title="{Binding Title}"
-    Width="525"
-    Height="350"
+    Width="800"
+    Height="600"
     d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}"
     prism:ViewModelLocator.AutoWireViewModel="True"
     mc:Ignorable="d">
@@ -44,7 +44,11 @@
 
         <DockPanel Grid.Row="1" Margin="0,12">
             <TextBlock DockPanel.Dock="Top" Text="Target file list:" />
-            <TextBox DockPanel.Dock="Right" Text="{Binding SourceFileListText}" />
+            <TextBox
+                AcceptsReturn="True"
+                DockPanel.Dock="Right"
+                Text="{Binding SourceFileListText}"
+                VerticalScrollBarVisibility="Visible" />
         </DockPanel>
 
         <DockPanel Grid.Row="2">
