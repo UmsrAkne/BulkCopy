@@ -37,18 +37,18 @@
         <StackPanel Grid.Row="0">
             <DockPanel>
                 <TextBlock Text="Base Directory:" />
-                <TextBox DockPanel.Dock="Right" Text="" />
+                <TextBox DockPanel.Dock="Right" Text="{Binding BaseDirectoryPath}" />
             </DockPanel>
         </StackPanel>
 
         <DockPanel Grid.Row="1" Margin="0,12">
             <TextBlock DockPanel.Dock="Top" Text="Target file list:" />
-            <TextBox DockPanel.Dock="Right" Text="" />
+            <TextBox DockPanel.Dock="Right" Text="{Binding SourceFileListText}" />
         </DockPanel>
 
         <DockPanel Grid.Row="2">
             <TextBlock Text="Dest Directory:" />
-            <TextBox DockPanel.Dock="Right" Text="" />
+            <TextBox DockPanel.Dock="Right" Text="{Binding DestDirectoryPath}" />
         </DockPanel>
 
         <Button
@@ -56,6 +56,7 @@
             Width="200"
             Margin="0,12,0,0"
             HorizontalAlignment="Center"
+            Command="{Binding CopyFilesCommand}"
             Content="Copy" />
     </Grid>
 </Window>
