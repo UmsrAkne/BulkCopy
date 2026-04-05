@@ -56,13 +56,24 @@
             <TextBox DockPanel.Dock="Right" Text="{Binding DestDirectoryPath, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 
-        <Button
+        <StackPanel
             Grid.Row="3"
-            Width="200"
             Margin="12"
-            HorizontalAlignment="Center"
-            Command="{Binding CopyFilesCommand}"
-            Content="Copy" />
+            HorizontalAlignment="Right">
+            <CheckBox
+                Margin="0,0,0,5"
+                VerticalContentAlignment="Center"
+                IsChecked="{Binding AllowOverwrite}">
+                <CheckBox.Content>
+                    <TextBlock VerticalAlignment="Center" Text="Allow overwrite" />
+                </CheckBox.Content>
+            </CheckBox>
+            <Button
+                Width="200"
+                HorizontalAlignment="Center"
+                Command="{Binding CopyFilesCommand}"
+                Content="Copy" />
+        </StackPanel>
 
         <StackPanel Grid.Row="4">
             <Border Height="1" Background="Black" />
