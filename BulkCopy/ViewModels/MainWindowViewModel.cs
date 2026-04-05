@@ -17,6 +17,7 @@ public class MainWindowViewModel : BindableBase
     private string destDirectoryPath;
     private string sourceFileListText;
     private string executionLog;
+    private bool allowOverwrite = true;
 
     public MainWindowViewModel()
     {
@@ -36,6 +37,8 @@ public class MainWindowViewModel : BindableBase
     }
 
     public string ExecutionLog { get => executionLog; set => SetProperty(ref executionLog, value); }
+
+    public bool AllowOverwrite { get => allowOverwrite; set => SetProperty(ref allowOverwrite, value); }
 
     public AsyncRelayCommand CopyFilesCommand { get; }
 
@@ -97,7 +100,7 @@ public class MainWindowViewModel : BindableBase
 
                     await Task.Run(() =>
                     {
-                        File.Copy(sourcePath, destPath, true);
+                        File.Copy(sourcePath, destPath, AllowOverwrite);
                     });
 
                     log.AppendLine($"[COPIED] {fileName}");
